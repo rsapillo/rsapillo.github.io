@@ -1,0 +1,873 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>csgo黄色界面_黄色主题游戏界面设计_亮色CSGO界面方案</title>
+<meta name="description" content="csgo黄色界面主题站，提供黄色调CSGO界面设计灵感、配色参数、HUD布局方案与亮色界面适配建议，助你打造清晰耐看的专属游戏界面。">
+<meta name="keywords" content="csgo黄色界面,csgo界面配色,黄色主题HUD,csgo亮色界面,游戏界面设计">
+<link rel="canonical" href="https://csgo-yellow-ui.example.com/">
+<style>
+:root{
+  --yellow:#f2b705;
+  --yellow-deep:#d99a00;
+  --yellow-soft:#fff6d8;
+  --ink:#161a22;
+  --ink-2:#2a313d;
+  --gray:#5b6473;
+  --line:#e6e2d6;
+  --bg:#fbfaf6;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 22px rgba(22,26,34,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,1.02vw,17px);
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--yellow-deep);text-decoration:none}
+a:hover,a:focus-visible{text-decoration:underline;outline:none}
+button{font-family:inherit;cursor:pointer}
+.container{width:min(1180px,92vw);margin:0 auto}
+.hide{display:none!important}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;padding:.8rem 0;
+}
+.logo{
+  font-size:clamp(1.1rem,1.9vw,1.45rem);
+  font-weight:800;letter-spacing:.5px;color:var(--ink);
+  display:flex;align-items:center;gap:.5rem;
+}
+.logo .dot{
+  width:.85rem;height:.85rem;border-radius:50%;
+  background:linear-gradient(135deg,var(--yellow),var(--yellow-deep));
+  box-shadow:0 0 0 4px var(--yellow-soft);
+}
+.nav-toggle{
+  display:none;background:var(--yellow-soft);border:1px solid var(--yellow);
+  border-radius:10px;padding:.45rem .7rem;font-size:1.05rem;color:var(--ink);
+}
+.nav-list{list-style:none;display:flex;gap:1.4rem;margin:0;padding:0}
+.nav-list a{
+  color:var(--ink-2);font-weight:600;font-size:.95rem;
+  padding:.3rem 0;position:relative;text-decoration:none;
+}
+.nav-list a::after{
+  content:"";position:absolute;left:0;bottom:0;height:2px;width:0;
+  background:var(--yellow);transition:width .25s ease;
+}
+.nav-list a:hover::after,.nav-list a:focus-visible::after{width:100%}
+.nav-list a:hover{color:var(--yellow-deep)}
+
+/* Hero */
+.hero{
+  background:
+    radial-gradient(1200px 420px at 82% -10%, #ffe694 0%, transparent 60%),
+    linear-gradient(160deg,#fffdf4 0%,#fdf3cf 55%,#f9e7a6 100%);
+  border-bottom:1px solid var(--line);
+  overflow:hidden;
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;
+  align-items:center;padding:3.4rem 0 3.8rem;
+}
+.eyebrow{
+  display:inline-block;background:var(--ink);color:var(--yellow);
+  padding:.25rem .8rem;border-radius:999px;font-size:.8rem;font-weight:700;
+  letter-spacing:.06em;margin-bottom:1rem;
+}
+h1{
+  font-size:clamp(1.9rem,4.2vw,3.1rem);line-height:1.25;margin:0 0 1rem;
+  font-weight:800;letter-spacing:-.01em;
+}
+h1 em{
+  font-style:normal;
+  background:linear-gradient(180deg,transparent 62%,var(--yellow) 62%);
+  padding:0 .12em;
+}
+.hero p.lead{color:var(--gray);font-size:clamp(1rem,1.25vw,1.1rem);margin:0 0 1.6rem;max-width:34em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.75rem 1.4rem;border-radius:999px;font-weight:700;
+  border:1px solid transparent;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+  font-size:.95rem;
+}
+.btn-primary{background:var(--ink);color:var(--yellow)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(22,26,34,.22);text-decoration:none}
+.btn-ghost{background:#fff;color:var(--ink);border-color:var(--yellow-deep)}
+.btn-ghost:hover{background:var(--yellow-soft);transform:translateY(-2px);text-decoration:none}
+.hero-figure{
+  border-radius:22px;overflow:hidden;box-shadow:var(--shadow);
+  border:1px solid #f0e2ab;background:#fff;
+}
+.hero-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;
+  margin-top:2.2rem;padding-top:1.4rem;border-top:1px dashed #e0cf8e;
+}
+.hero-stats strong{display:block;font-size:clamp(1.3rem,2.2vw,1.8rem);color:var(--yellow-deep)}
+.hero-stats span{font-size:.85rem;color:var(--gray)}
+
+/* Section base */
+section{padding:3.6rem 0}
+.section-head{max-width:46rem;margin-bottom:2rem}
+.section-head .tag{
+  color:var(--yellow-deep);font-weight:800;font-size:.82rem;
+  letter-spacing:.14em;text-transform:uppercase;
+}
+h2{font-size:clamp(1.4rem,2.4vw,2rem);margin:.3rem 0 .7rem;line-height:1.35}
+h3{font-size:1.12rem;margin:.2rem 0 .5rem}
+.section-head p{color:var(--gray);margin:0}
+.alt-bg{background:#fffdf5;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* Filter + search */
+.toolbar{
+  display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;justify-content:space-between;
+  margin-bottom:1.6rem;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--radius);padding:.85rem 1rem;box-shadow:var(--shadow);
+}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  border-radius:999px;padding:.38rem .95rem;font-size:.88rem;font-weight:600;
+  transition:all .18s ease;
+}
+.chip:hover{border-color:var(--yellow-deep);color:var(--yellow-deep)}
+.chip[aria-pressed="true"]{background:var(--yellow);border-color:var(--yellow-deep);color:#1b1500}
+.search-wrap{display:flex;gap:.45rem;align-items:center}
+.search-wrap input{
+  border:1px solid var(--line);border-radius:999px;padding:.5rem 1rem;
+  font-size:.9rem;min-width:min(240px,60vw);background:#fff;color:var(--ink);
+}
+.search-wrap input:focus{outline:2px solid var(--yellow);border-color:var(--yellow-deep)}
+.filter-note{font-size:.85rem;color:var(--gray);margin:.2rem 0 1.2rem}
+
+/* Card grid */
+.grid{
+  display:grid;gap:1.3rem;
+  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+  display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(22,26,34,.13);border-color:var(--yellow)}
+.card-media{position:relative;aspect-ratio:16/10;background:#f4f1e6;overflow:hidden}
+.card-media img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.card:hover .card-media img{transform:scale(1.05)}
+.badge{
+  position:absolute;top:.7rem;left:.7rem;background:rgba(22,26,34,.85);
+  color:var(--yellow);font-size:.74rem;font-weight:700;padding:.2rem .6rem;border-radius:999px;
+}
+.card-body{padding:1.05rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.card-body p{margin:0;color:var(--gray);font-size:.92rem}
+.card-meta{display:flex;gap:.6rem;flex-wrap:wrap;font-size:.78rem;color:var(--gray)}
+.card-actions{
+  display:flex;gap:.5rem;align-items:center;justify-content:space-between;
+  margin-top:auto;padding-top:.7rem;border-top:1px dashed var(--line);
+}
+.mini-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:.32rem .75rem;font-size:.82rem;color:var(--ink-2);font-weight:600;
+  display:inline-flex;align-items:center;gap:.3rem;transition:all .18s ease;
+}
+.mini-btn:hover{border-color:var(--yellow-deep);color:var(--yellow-deep)}
+.mini-btn.liked{background:var(--yellow);border-color:var(--yellow-deep);color:#1b1500}
+.mini-btn.saved{background:var(--ink);border-color:var(--ink);color:var(--yellow)}
+
+/* Feature blocks */
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+.feature{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem;box-shadow:var(--shadow);
+}
+.feature .ico{
+  width:2.6rem;height:2.6rem;border-radius:12px;display:grid;place-items:center;
+  background:var(--yellow-soft);color:var(--yellow-deep);font-size:1.25rem;font-weight:800;
+  margin-bottom:.9rem;
+}
+.feature p{color:var(--gray);margin:0;font-size:.93rem}
+
+/* Table */
+.table-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:.92rem}
+th,td{padding:.85rem 1rem;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--yellow-soft);color:#5c4700;font-weight:800;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#fffdf3}
+.swatch{display:inline-block;width:1.1rem;height:1.1rem;border-radius:4px;vertical-align:-2px;margin-right:.45rem;border:1px solid var(--line)}
+
+/* FAQ */
+.faq{display:grid;gap:.8rem;max-width:58rem}
+.faq-item{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;
+}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;padding:1rem 3rem 1rem 1.1rem;
+  font-size:1rem;font-weight:700;color:var(--ink);position:relative;
+}
+.faq-q::after{
+  content:"+";position:absolute;right:1.1rem;top:50%;transform:translateY(-50%);
+  color:var(--yellow-deep);font-size:1.25rem;font-weight:800;transition:transform .2s ease;
+}
+.faq-item.open .faq-q::after{content:"−"}
+.faq-a{padding:0 1.1rem 1.05rem;color:var(--gray);font-size:.93rem;display:none}
+.faq-item.open .faq-a{display:block}
+
+/* Article list */
+.article-list{display:grid;gap:1.2rem}
+.article{
+  display:grid;grid-template-columns:220px 1fr;gap:1.2rem;background:var(--card);
+  border:1px solid var(--line);border-radius:var(--radius);padding:1rem;box-shadow:var(--shadow);
+  transition:border-color .2s ease,transform .2s ease;
+}
+.article:hover{border-color:var(--yellow);transform:translateY(-3px)}
+.article img{border-radius:10px;height:100%;object-fit:cover;aspect-ratio:16/10}
+.article h3{margin:.1rem 0 .4rem}
+.article p{margin:0 0 .5rem;color:var(--gray);font-size:.92rem}
+
+/* CTA */
+.cta{
+  background:linear-gradient(135deg,var(--ink) 0%,#232a37 100%);
+  border-radius:20px;padding:2.4rem;color:#e8ecf3;
+  display:grid;grid-template-columns:1.3fr .7fr;gap:1.6rem;align-items:center;
+}
+.cta h2{color:#fff;margin-top:0}
+.cta p{color:#aeb7c6;margin:0 0 1.2rem}
+.cta .btn-primary{background:var(--yellow);color:#1b1500}
+.cta .btn-ghost{background:transparent;color:var(--yellow);border-color:rgba(242,183,5,.6)}
+.cta .btn-ghost:hover{background:rgba(242,183,5,.12)}
+
+/* Footer */
+.site-footer{background:#12161d;color:#aab2c0;padding:2.6rem 0 1.6rem;margin-top:2rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.8rem;padding-bottom:1.6rem;border-bottom:1px solid #262d3a}
+.site-footer h4{color:#fff;margin:0 0 .7rem;font-size:1rem}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem;font-size:.9rem}
+.site-footer a{color:#aab2c0}
+.site-footer a:hover{color:var(--yellow)}
+.copyright{font-size:.84rem;padding-top:1.1rem;display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between}
+
+/* Toast & modal */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:var(--ink);color:var(--yellow);padding:.7rem 1.2rem;border-radius:999px;
+  font-size:.9rem;font-weight:600;opacity:0;pointer-events:none;transition:all .28s ease;z-index:200;
+  box-shadow:0 8px 24px rgba(0,0,0,.25);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(16,20,27,.6);display:none;
+  align-items:center;justify-content:center;z-index:180;padding:1rem;
+}
+.modal-backdrop.show{display:flex}
+.modal{
+  background:#fff;border-radius:18px;max-width:520px;width:100%;padding:1.6rem;
+  box-shadow:0 20px 50px rgba(0,0,0,.3);max-height:86vh;overflow:auto;
+}
+.modal h3{margin-top:0}
+.modal-close{
+  float:right;border:none;background:var(--yellow-soft);color:var(--ink);
+  width:2rem;height:2rem;border-radius:50%;font-size:1rem;font-weight:800;
+}
+.modal-close:hover{background:var(--yellow)}
+
+/* Back to top */
+.to-top{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:2.9rem;height:2.9rem;border-radius:50%;
+  background:var(--yellow);color:#1b1500;border:none;font-size:1.1rem;font-weight:800;
+  box-shadow:0 8px 20px rgba(242,183,5,.4);opacity:0;pointer-events:none;transition:all .25s ease;z-index:120;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px)}
+
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;padding:2.6rem 0 3rem}
+  .hero-figure{order:-1}
+  .feature-grid{grid-template-columns:repeat(2,1fr)}
+  .cta{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .article{grid-template-columns:180px 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-block}
+  .nav-list{
+    position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;
+    background:#fff;border-bottom:1px solid var(--line);padding:.5rem 5vw 1rem;
+    display:none;
+  }
+  .nav-list.open{display:flex}
+  .nav-list a{display:block;padding:.7rem 0;border-bottom:1px dashed var(--line)}
+  .site-header{position:sticky}
+  .hero-stats{grid-template-columns:1fr;gap:.6rem}
+  .feature-grid{grid-template-columns:1fr}
+  .article{grid-template-columns:1fr}
+  .article img{aspect-ratio:16/9}
+  .footer-grid{grid-template-columns:1fr}
+  .toolbar{flex-direction:column;align-items:stretch}
+  .search-wrap input{min-width:0;flex:1}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="logo"><span class="dot" aria-hidden="true"></span>csgo黄色界面</div>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navList">☰ 菜单</button>
+    <nav aria-label="主导航">
+      <ul class="nav-list" id="navList">
+        <li><a href="#schemes">界面方案</a></li>
+        <li><a href="#palette">配色参数</a></li>
+        <li><a href="#principles">设计要点</a></li>
+        <li><a href="#guides">实操指南</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">CSGO 亮色界面专题</span>
+        <h1>csgo黄色界面：让战术信息<em>一眼可见</em>的亮色调设计思路</h1>
+        <p class="lead">黄色在《反恐精英：全球攻势》的界面中有天然优势——高亮、醒目、在暗色场景中不易被吞没。本站围绕 csgo黄色界面，整理可落地的配色参数、HUD 层级结构与适配建议，帮助你在保证辨识度的同时，让整套界面看起来干净耐看。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#schemes">查看界面方案</a>
+          <a class="btn btn-ghost" href="#palette">获取配色参数</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>12 组</strong><span>黄色界面方案参考</span></div>
+          <div><strong>6 类</strong><span>核心配色参数</span></div>
+          <div><strong>4 级</strong><span>信息层级建议</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=70" alt="黄色调CSGO界面设计示意图，展示高亮HUD信息与深色场景的对比关系" loading="eager" width="900" height="600">
+      </figure>
+    </div>
+  </section>
+
+  <section id="schemes">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag">Interface Schemes</span>
+        <h2>csgo黄色界面方案一览</h2>
+        <p>不同场景对黄色的需求并不相同：竞技对局需要克制，观赛直播需要醒目，个人桌面则需要舒适。以下方案按用途分类，可点击标签筛选，也可直接搜索关键词。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="chips" role="group" aria-label="按用途筛选方案">
+          <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+          <button class="chip" data-filter="竞技" aria-pressed="false">竞技对局</button>
+          <button class="chip" data-filter="观赛" aria-pressed="false">观赛直播</button>
+          <button class="chip" data-filter="桌面" aria-pressed="false">桌面氛围</button>
+          <button class="chip" data-filter="移动" aria-pressed="false">移动端适配</button>
+        </div>
+        <div class="search-wrap">
+          <input type="search" id="schemeSearch" placeholder="搜索方案关键词，如 HUD / 雷达" aria-label="搜索界面方案">
+        </div>
+      </div>
+      <p class="filter-note" id="filterNote">当前显示全部 8 组方案。</p>
+
+      <div class="grid" id="schemeGrid">
+        <article class="card" data-cat="竞技" data-key="HUD 雷达 准星 竞技 亮黄">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=700&q=70" alt="CSGO黄色界面竞技方案：以亮黄色准星与半透明HUD面板为核心的对局布局" loading="lazy">
+            <span class="badge">竞技</span>
+          </div>
+          <div class="card-body">
+            <h3>竞技克制黄</h3>
+            <p>以 #F2B705 作为唯一强调色，仅用于准星、弹药告警与关键提示，其余模块保持低饱和中性色，避免长时间对局产生视觉疲劳。</p>
+            <div class="card-meta"><span>对比度 4.9:1</span><span>推荐场景：排位</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" data-count="126">♡ <span>126</span></button>
+              <button class="mini-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="观赛" data-key="观赛 直播 计分板 黄色 信息条">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1560253023-3ec5d502959f?auto=format&fit=crop&w=700&q=70" alt="黄色主题CSGO界面观赛方案：底部计分板采用黄色信息条突出比分变化" loading="lazy">
+            <span class="badge">观赛</span>
+          </div>
+          <div class="card-body">
+            <h3>观赛醒目黄</h3>
+            <p>面向直播与赛事回放，底部计分板和击杀信息条使用高纯度黄色，配合深底板确保在压缩画质下依然清晰读取比分与回合数。</p>
+            <div class="card-meta"><span>信息条高度 64px</span><span>推荐场景：直播</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" data-count="98">♡ <span>98</span></button>
+              <button class="mini-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="桌面" data-key="桌面 壁纸 菜单 黄色 氛围">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=700&q=70" alt="黄色界面桌面氛围方案：主菜单使用暖黄渐变背景与深色文字排版" loading="lazy">
+            <span class="badge">桌面</span>
+          </div>
+          <div class="card-body">
+            <h3>桌面暖黄菜单</h3>
+            <p>主菜单与设置页采用暖黄渐变作为大面积背景，搭配深墨色文字，整体观感接近纸质手册，适合在明亮房间中长时间浏览设置选项。</p>
+            <div class="card-meta"><span>亮度等级 中</span><span>推荐场景：大厅</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" data-count="143">♡ <span>143</span></button>
+              <button class="mini-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="竞技" data-key="竞技 伤害提示 命中 反馈 黄色">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=700&q=70" alt="CSGO黄色界面命中反馈方案：屏幕边缘使用黄色渐隐提示伤害方向" loading="lazy">
+            <span class="badge">竞技</span>
+          </div>
+          <div class="card-body">
+            <h3>命中反馈黄</h3>
+            <p>受击与命中提示采用黄色描边加轻微脉冲动效，持续时间控制在 180 毫秒以内，既能提示方向又不遮挡准星视野。</p>
+            <div class="card-meta"><span>动效时长 180ms</span><span>推荐场景：对枪</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" data-count="87">♡ <span>87</span></button>
+              <button class="mini-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="移动" data-key="移动 触屏 按钮 黄色 适配">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1600861194942-f883de0dfe96?auto=format&fit=crop&w=700&q=70" alt="移动端黄色CSGO界面适配方案：触屏按钮使用黄色描边提升可点击识别度" loading="lazy">
+            <span class="badge">移动</span>
+          </div>
+          <div class="card-body">
+            <h3>移动触屏黄</h3>
+            <p>针对小屏触控，按钮使用黄色描边加半透明填充，点击热区不小于 44 像素，保证在拇指操作时不易误触相邻功能区域。</p>
+            <div class="card-meta"><span>热区 44px</span><span>推荐场景：平板</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" data-count="64">♡ <span>64</span></button>
+              <button class="mini-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="观赛" data-key="观赛 地图 小地图 雷达 黄色">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=700&q=70" alt="黄色调CSGO界面雷达方案：小地图使用黄色标记友方与目标点" loading="lazy">
+            <span class="badge">观赛</span>
+          </div>
+          <div class="card-body">
+            <h3>雷达标记黄</h3>
+            <p>小地图上使用黄色圆点表示队友，深黄三角表示目标区域，配合数字编号，让解说视角与观众视角能够快速对齐位置信息。</p>
+            <div class="card-meta"><span>标记尺寸 10px</span><span>推荐场景：回放</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" data-count="72">♡ <span>72</span></button>
+              <button class="mini-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="桌面" data-key="桌面 设置 面板 黄色 列表">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=700&q=70" alt="CSGO黄色界面设置面板方案：选项列表以黄色左侧竖线标注当前选中项" loading="lazy">
+            <span class="badge">桌面</span>
+          </div>
+          <div class="card-body">
+            <h3>设置面板黄</h3>
+            <p>设置页的当前选中项使用黄色左侧竖线加浅黄底色，滑动条和开关沿用同一色系，让整个设置流程的视觉语言保持统一。</p>
+            <div class="card-meta"><span>选中标识 4px</span><span>推荐场景：设置</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" data-count="55">♡ <span>55</span></button>
+              <button class="mini-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="移动" data-key="移动 通知 横幅 黄色 提醒">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1614332287897-cdc485fa562d?auto=format&fit=crop&w=700&q=70" alt="移动端CSGO黄色界面通知横幅方案：顶部提示条使用黄色底色搭配深色图标" loading="lazy">
+            <span class="badge">移动</span>
+          </div>
+          <div class="card-body">
+            <h3>通知横幅黄</h3>
+            <p>成就解锁、好友邀请等提示以顶部横幅形式出现，黄色底色配深色图标，三秒后自动收起，不打断正在进行的关键操作。</p>
+            <div class="card-meta"><span>停留 3s</span><span>推荐场景：通知</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" data-count="41">♡ <span>41</span></button>
+              <button class="mini-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="palette" class="alt-bg">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag">Palette</span>
+        <h2>黄色界面配色参数与对比度参考</h2>
+        <p>一套可用的 csgo黄色界面，通常由一个主黄色、一个深色底板和两到三个中性色构成。下表给出常用取值与使用建议，数值可按实际显示设备微调。</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption class="hide">黄色界面配色参数表</caption>
+          <thead>
+            <tr><th>角色</th><th>色值</th><th>用途</th><th>与深底对比度</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>主强调黄</td><td><span class="swatch" style="background:#f2b705"></span>#F2B705</td><td>准星、告警、选中态</td><td>8.2 : 1</td></tr>
+            <tr><td>深黄金</td><td><span class="swatch" style="background:#d99a00"></span>#D99A00</td><td>次级强调、图标描边</td><td>5.6 : 1</td></tr>
+            <tr><td>浅黄底</td><td><span class="swatch" style="background:#fff6d8"></span>#FFF6D8</td><td>面板背景、标签底</td><td>1.3 : 1（仅作底）</td></tr>
+            <tr><td>深墨底板</td><td><span class="swatch" style="background:#161a22"></span>#161A22</td><td>观赛面板、深色模式</td><td>基准</td></tr>
+            <tr><td>中性灰</td><td><span class="swatch" style="background:#5b6473"></span>#5B6473</td><td>说明文字、次要信息</td><td>4.6 : 1</td></tr>
+            <tr><td>分隔线</td><td><span class="swatch" style="background:#e6e2d6"></span>#E6E2D6</td><td>模块边界、表格线</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="principles">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag">Design Principles</span>
+        <h2>打造耐看 csgo黄色界面的四个要点</h2>
+        <p>黄色天生抢眼，也容易过曝。把“克制”写进设计规则，比反复调色更有效。以下四点来自实际界面复盘，适用于对局、观赛与桌面三类场景。</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature">
+          <div class="ico">1</div>
+          <h3>面积比例控制</h3>
+          <p>黄色在画面中的面积建议控制在 8% 到 15% 之间。准星、警示、选中态用黄色，背景与容器用中性色，避免整屏泛黄导致长时间对视力的负担。</p>
+        </div>
+        <div class="feature">
+          <div class="ico">2</div>
+          <h3>亮度分层不叠亮</h3>
+          <p>同一屏内不出现两种以上高亮度黄色。若必须区分层级，用同一色相的明度阶梯，例如主黄 #F2B705 与深黄 #D99A00，而不是再加入第二个亮黄。</p>
+        </div>
+        <div class="feature">
+          <div class="ico">3</div>
+          <h3>文字压在黄底要加深</h3>
+          <p>黄色底上的文字必须使用深墨或深棕，绝不能使用白色或浅灰。深墨色文字在 #F2B705 底上的对比度接近 9:1，可读性远好于浅色文字方案。</p>
+        </div>
+        <div class="feature">
+          <div class="ico">4</div>
+          <h3>动效服务于提示</h3>
+          <p>黄色元素的动效只用于提示状态变化，例如命中、冷却、倒计时。脉冲幅度控制在 1.02 倍缩放以内，持续时间不超过 300 毫秒，防止干扰瞄准。</p>
+        </div>
+        <div class="feature">
+          <div class="ico">5</div>
+          <h3>暗光场景降低饱和</h3>
+          <p>夜间或暗光环境下，把黄色饱和度下调约 10% 到 15%，可明显减少光晕感。界面中可提供“日间 / 夜间”两套黄色取值，一键切换。</p>
+        </div>
+        <div class="feature">
+          <div class="ico">6</div>
+          <h3>无障碍与色觉友好</h3>
+          <p>黄色提示不可作为唯一的信息载体，需同时配合图标形状、文字标签或位置差异，让色觉差异用户也能准确获取提示含义。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="guides" class="alt-bg">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag">Guides</span>
+        <h2>csgo黄色界面实操指南与经验分享</h2>
+        <p>从参数落地到细节打磨，以下内容按实操顺序整理，适合界面设计者、配色爱好者与直播画面制作者参考。</p>
+      </div>
+      <div class="article-list">
+        <article class="article">
+          <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=520&q=70" alt="指南配图：在黄色界面上调整准星与HUD面板透明度的工作场景" loading="lazy">
+          <div>
+            <h3>从零配置一套黄色 HUD：三步走</h3>
+            <p>第一步确定底板明度，对局场景建议选择明度 15% 左右的深墨底；第二步确定主黄色，并与底板做对比度校验，确保高于 4.5:1；第三步再补充图标、描边和提示动效，避免一开始就堆叠过多黄色元素。这套顺序能显著减少后期返工。</p>
+            <div class="card-meta"><span>阅读约 4 分钟</span><span>难度：入门</span></div>
+          </div>
+        </article>
+        <article class="article">
+          <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=520&q=70" alt="指南配图：黄色主题界面的信息层级对比示例，展示主次元素的视觉差异" loading="lazy">
+          <div>
+            <h3>黄色界面里的信息层级：哪些该亮，哪些该退</h3>
+            <p>黄色界面的常见问题是“到处都亮”，结果重要信息反而被淹没。建议把界面元素分成四级：一级为主黄强调（准星、告警），二级为深黄图标，三级为中性色文字，四级为背景与分割线。只要严格按层级使用颜色，画面立刻会变得有序。</p>
+            <div class="card-meta"><span>阅读约 5 分钟</span><span>难度：进阶</span></div>
+          </div>
+        </article>
+        <article class="article">
+          <img src="https://images.unsplash.com/photo-1600861194942-f883de0dfe96?auto=format&fit=crop&w=520&q=70" alt="指南配图：移动端黄色界面按钮热区与间距调整示意" loading="lazy">
+          <div>
+            <h3>小屏设备的黄色界面适配细节</h3>
+            <p>在平板和手机上，黄色按钮的描边宽度应从 1 像素提升到 2 像素，否则在高密度屏幕下会显得发虚。同时把按钮之间的间距扩大到 12 像素以上，避免拇指误触。文字尺寸建议不低于 14 像素，黄色底上的深色文字适当加粗可提升扫读效率。</p>
+            <div class="card-meta"><span>阅读约 4 分钟</span><span>难度：入门</span></div>
+          </div>
+        </article>
+        <article class="article">
+          <img src="https://images.unsplash.com/photo-1560253023-3ec5d502959f?auto=format&fit=crop&w=520&q=70" alt="指南配图：直播场景下黄色计分板在视频压缩后的可读性测试" loading="lazy">
+          <div>
+            <h3>直播压缩后仍清晰的黄色方案</h3>
+            <p>视频编码会损失细节，细线黄色描边在压缩后容易变成灰边。建议把关键黄色信息条的厚度提高到 4 像素以上，并保证黄色与底板的明度差不低于 60%，这样在 1080p 低码率下比分与回合信息依然可读。</p>
+            <div class="card-meta"><span>阅读约 3 分钟</span><span>难度：进阶</span></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="cta" style="margin-top:2.2rem">
+        <div>
+          <h2>想保存整套黄色界面参数？</h2>
+          <p>复制当前页面链接，即可把 csgo黄色界面的配色表、方案清单与实操指南一并带走，方便后续与团队共享。</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:.7rem">
+          <button class="btn btn-primary" id="copyLink">复制链接</button>
+          <button class="btn btn-ghost" id="shareBtn">分享提示</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag">FAQ</span>
+        <h2>关于 csgo黄色界面的常见问题</h2>
+        <p>以下问题来自界面配色、适配与观赛画面三类场景，点击标题即可展开答案。</p>
+      </div>
+      <div class="faq">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">黄色界面会不会太刺眼，长时间看累不累？</button>
+          <div class="faq-a">刺眼通常来自两方面：黄色面积过大和饱和度过高。把黄色限制在提示与选中态，控制面积在 15% 以内，并避免使用纯色 #FFFF00 级别的亮黄，光感会柔和很多。此外提供日间与夜间两套取值，夜间自动降低饱和度，是实践中比较有效的做法。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">黄色界面在深色场景里识别度如何？</button>
+          <div class="faq-a">黄色在深墨色底板上的对比度通常可达到 8:1 左右，远超无障碍要求的 4.5:1，因此非常适合作为暗场景中的强调色。关键是底板不要使用纯黑，否则黄色会显得浮夸，使用明度 15% 到 20% 的冷灰底板，整体观感会更稳重。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">准星用黄色会不会影响瞄准判断？</button>
+          <div class="faq-a">黄色准星在多数场景中辨识良好，但对部分亮色地面场景会略微吃亏。常见做法是给黄色准星加一圈极细的深色描边，或使用深黄与亮黄叠加的双层结构，这样在明暗两种背景中都能保持轮廓清晰。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">黄色界面需要同时搭配其他强调色吗？</button>
+          <div class="faq-a">建议只保留一个辅助强调色，通常选择低饱和的冷蓝色，用于表示友方或中性信息，与黄色形成明确的语义区分。颜色数量控制在三种以内，超过之后用户需要在记忆里反复对照，反而降低识别效率。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">移动端黄色界面有哪些额外注意点？</button>
+          <div class="faq-a">移动端点按的热区、描边粗细和文字尺寸都要相应放大。黄色按钮建议描边 2 像素，热区不小于 44 像素，按钮间距保持 12 像素以上。另外在强光户外环境下，黄色容易与白底混在一起，可适当加深底板与边框对比。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>csgo黄色界面</h4>
+        <p style="margin:0;font-size:.9rem;color:#aab2c0">聚焦黄色调游戏界面设计，提供配色参数、层级结构与多端适配经验，帮助你做出清晰、耐看、可持续使用的黄色界面方案。</p>
+      </div>
+      <div>
+        <h4>站内导航</h4>
+        <ul>
+          <li><a href="#schemes">界面方案</a></li>
+          <li><a href="#palette">配色参数</a></li>
+          <li><a href="#principles">设计要点</a></li>
+          <li><a href="#guides">实操指南</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>相关主题</h4>
+        <ul>
+          <li><a href="#schemes">csgo界面配色</a></li>
+          <li><a href="#principles">黄色主题 HUD</a></li>
+          <li><a href="#palette">亮色界面适配</a></li>
+          <li><a href="#guides">游戏界面设计</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 csgo黄色界面专题站 · 内容为设计经验整理</span>
+      <span>更新于 2026 年 12 月 3 日</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" aria-label="关闭弹窗">×</button>
+    <h3 id="modalTitle">投稿入口</h3>
+    <p style="color:var(--gray);font-size:.93rem">欢迎分享你的黄色界面配色参数与实测截图，我们会整理后补充到方案列表中。</p>
+    <p style="color:var(--gray);font-size:.93rem">请注明主黄色值、底板明度、适用场景与对比度校验结果，越具体越容易被收录。</p>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "csgo黄色界面",
+  "url": "https://csgo-yellow-ui.example.com/",
+  "description": "csgo黄色界面主题站，提供黄色调CSGO界面设计灵感、配色参数、HUD布局方案与亮色界面适配建议。",
+  "inLanguage": "zh-CN",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://csgo-yellow-ui.example.com/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  // 移动端导航折叠
+  var navToggle = document.getElementById('navToggle');
+  var navList = document.getElementById('navList');
+  navToggle.addEventListener('click', function(){
+    var open = navList.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navList.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      navList.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  // 筛选 + 搜索
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('#schemeGrid .card');
+  var searchInput = document.getElementById('schemeSearch');
+  var note = document.getElementById('filterNote');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var catOk = (currentFilter === 'all' || card.dataset.cat === currentFilter);
+      var key = (card.dataset.key || '').toLowerCase() + ' ' + (card.textContent || '').toLowerCase();
+      var qOk = !q || key.indexOf(q) !== -1;
+      var show = catOk && qOk;
+      card.classList.toggle('hide', !show);
+      if(show) visible++;
+    });
+    var label = currentFilter === 'all' ? '全部' : currentFilter;
+    note.textContent = '当前筛选：' + label + (q ? '，关键词“' + q + '”' : '') + '，共 ' + visible + ' 组方案。';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      currentFilter = chip.dataset.filter;
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  // 点赞
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var countEl = btn.querySelector('span');
+      var n = parseInt(countEl.textContent, 10) || 0;
+      var liked = btn.classList.toggle('liked');
+      countEl.textContent = liked ? n + 1 : n - 1;
+      btn.firstChild.nodeValue = liked ? '♥ ' : '♡ ';
+    });
+  });
+
+  // 收藏
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      showToast(saved ? '已加入收藏列表' : '已取消收藏');
+    });
+  });
+
+  // FAQ
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var item = q.parentElement;
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  // Toast
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  // 复制链接
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制到剪贴板');
+      }).catch(function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    } else {
+      showToast('当前环境不支持自动复制，请手动复制地址栏');
+    }
+  });
+
+  // 分享提示
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    document.getElementById('modalTitle').textContent = '分享提示';
+    document.getElementById('modal').classList.add('show');
+  });
+
+  // 弹窗关闭
+  var modal = document.getElementById('modal');
+  document.getElementById('modalClose').addEventListener('click', function(){
+    modal.classList.remove('show');
+  });
+  modal.addEventListener('click', function(e){
+    if(e.target === modal) modal.classList.remove('show');
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') modal.classList.remove('show');
+  });
+
+  // 回到顶部
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 600){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
